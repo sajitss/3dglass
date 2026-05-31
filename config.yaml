@@ -1,0 +1,46 @@
+# Photogrammetry Application System Configuration
+
+# Executive Paths (Set to executable names if in PATH, otherwise provide absolute paths)
+paths:
+  ffmpeg: 'ffmpeg'
+  colmap: 'C:\Program Files\colmap-x64-windows-cuda\bin\colmap.exe'
+  interface_colmap: 'c:\work2\3DGlass\openMVS\InterfaceCOLMAP.exe'
+  densify_point_cloud: 'c:\work2\3DGlass\openMVS\DensifyPointCloud.exe'
+  reconstruct_mesh: 'c:\work2\3DGlass\openMVS\ReconstructMesh.exe'
+  refine_mesh: 'c:\work2\3DGlass\openMVS\RefineMesh.exe'
+  texture_mesh: 'c:\work2\3DGlass\openMVS\TextureMesh.exe'
+
+# Frame Extraction settings (Stage 3)
+extraction:
+  default_fps: 3
+  img_format: "jpg"           # "jpg" or "png"
+  jpeg_quality: 2             # FFmpeg quality factor (1-31, lower is better. 2 is extremely high quality)
+
+# Frame Quality Filtering settings (Stage 4)
+quality:
+  min_sharpness: 100.0        # Default Laplacian variance sharpness threshold
+  target_frames: 200          # Ideal target count of selected frames (150-300)
+  exposure_dark_threshold: 15 # Brightness threshold (0-255) for dark pixel classification
+  exposure_dark_limit: 0.15   # Max allowed ratio of dark pixels in a frame
+  exposure_bright_threshold: 240 # Brightness threshold (0-255) for bright pixel classification
+  exposure_bright_limit: 0.15 # Max allowed ratio of bright pixels in a frame
+
+# Masking Settings (Stage 5)
+masking:
+  enable_auto_mask: false     # Simple threshold masking
+  background_color: [255, 255, 255] # Masking background target
+
+# COLMAP Reconstruction settings (Stage 6)
+colmap:
+  camera_model: "OPENCV"      # Camera model: SIMPLE_PINHOLE, PINHOLE, SIMPLE_RADIAL, RADIAL, OPENCV, etc.
+  use_gpu: true               # Enable CUDA SIFT feature extraction/matching
+  matcher: "sequential"       # "sequential" or "exhaustive"
+  sift_max_features: 8192     # Maximum SIFT features to extract per image
+  sift_octave_resolution: 3   # Resolution octaves
+
+# OpenMVS Reconstruction settings (Stage 7)
+openmvs:
+  resolution_level: 1         # 0=full, 1=half size, 2=quarter size, 3=eighth size (higher runs faster, lower preserves more detail)
+  min_point_distance: 2.0     # Minimum distance between points during densification
+  refine_iterations: 3        # Number of mesh refinement steps
+  texture_resolution: 4096    # Output texture atlas size (width/height in pixels)

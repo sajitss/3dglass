@@ -1,0 +1,32 @@
+# Virtual Environments
+venv/
+.venv/
+ENV/
+
+# Python Cache & Compilations
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Workspace Projects Data (Contains raw video, frames, dense clouds, COLMAP db)
+projects/
+
+# OpenMVS Binaries and Executables
+openMVS/
+
+# System and Local Logs
+*.log
+.system_generated/
+scratch/
+
+# IDE settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Open3D Screen Captures & Camera Parameters
+ScreenCapture_*.png
+ScreenCamera_*.json
+
